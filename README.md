@@ -2,9 +2,7 @@
 
 A Lean 4 / Mathlib formalization of the absence of excited bound states at weak
 coupling, for the Fröhlich fiber Hamiltonians with total momentum
-$\lVert P\rVert\leq 1/4$.
-
-The mathematical arguments are based on
+$\lVert P\rVert\leq 1/4$. The mathematical arguments are based on
 
 > D. Mitrouskas, *Absence of Excited Bound States for All Fibers of the Fröhlich Polaron at Weak Coupling*, [arXiv:2611.09586](https://arxiv.org/abs/2611.09586).
 
