@@ -4,47 +4,46 @@ A Lean 4 / Mathlib formalization of the absence of excited bound states at weak
 coupling, for the Fröhlich fiber Hamiltonians with total momentum
 $\lVert P\rVert\leq 1/4$.
 
-The mathematical arguments are based on D. Mitrouskas,
-[*Absence of Excited Bound States for All Fibers of the Fröhlich Polaron at Weak Coupling*](https://arxiv.org/abs/2611.09586),
-and R. Seiringer,
-[*Absence of excited eigenvalues for Fröhlich type polaron models at weak coupling*](https://arxiv.org/abs/2210.17123).
-The proofs include adaptations for formal verification.
+The mathematical arguments are based on
 
-The repository is self-contained: a frozen copy of the mathematical and model
-layers of [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary)
-is included alongside the paper. The additional Feshbach–Schur theory,
-pull-through identities, kernel estimates and spectral argument are developed
-in [`WeakCoupling/`](WeakCoupling).
+> D. Mitrouskas, *Absence of Excited Bound States for All Fibers of the Fröhlich Polaron at Weak Coupling*, [arXiv:2611.09586](https://arxiv.org/abs/2611.09586).
+
+> R. Seiringer, *Absence of excited eigenvalues for Fröhlich type polaron models at weak coupling*, [arXiv:2210.17123](https://arxiv.org/abs/2210.17123), J. Spectr. Theory **13** (2023), 1045–1055.
+
+The repository is self-contained. The definition of the fiber Hamiltonians and some mathematical background is imported from the repository [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary). The additional Feshbach–Schur theory, pull-through identities, kernel estimates and spectral argument are established in [`WeakCoupling/`](WeakCoupling).
 
 ## Main theorem
 
-We use the signed coupling convention
+We comnsider the Fröhlich fiber Hamiltonian for $P\in \mathbb R^3$
 
 $$
 H_g(P)=(P-P_f)^2+N+\phi(v_g),
-\qquad v_g(k)=\frac{g}{\lVert k\rVert},
+\qquad v_g(k)=\frac{g}{\lVert k\rVert}, \qquad g\in \mathbb R,
 \qquad E_g(P)=\inf\sigma(H_g(P)).
 $$
 
-The singular field is defined through its quadratic form. The Hamiltonian is
-[`Froehlich.Signed.Fiber.hamiltonian`](Froehlich/Coupling/Fiber.lean), supplied by
-the included library; its coupling corresponds to $\alpha=g^2$ in the
-$\sqrt\alpha$ convention.
+The operator is defined in terms of its quadratic form, see
+[`Froehlich.Signed.Fiber.hamiltonian`](Froehlich/Coupling/Fiber.lean). 
 
-[`WeakCoupling.absence`](WeakCoupling/Main.lean) proves that there exists
-$g_0>0$ such that, for every $g\in\mathbb R$ and $P\in\mathbb R^3$ satisfying
-$|g|<g_0$ and $\lVert P\rVert\leq 1/4$,
+In [`WeakCoupling.absence`](WeakCoupling/Main.lean), we prove the following theorem: <br>
+
+(1) There exists $g_0>0$ such that, for every $g\in\mathbb R$ and $P\in\mathbb R^3$ satisfying
+$|g|<g_0$ and $\lVert P\rVert\leq 1/4$, the spectrum satisfies
 
 $$
 \sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\{E_g(P)\},
 $$
 
-and $E_g(P)$ is an eigenvalue: there is a nonzero
-$\psi\in D(H_g(P))$ with $H_g(P)\psi=E_g(P)\psi$.
-The statement includes zero coupling and the boundary $\lVert P\rVert=1/4$.
-Here $\sigma$ denotes the full spectrum.
+(2) There is a nonzero $\psi\in D(H_g(P))$ with $H_g(P)\psi=E_g(P)\psi$.
 
-The declaration displays the complete statement directly. Its spectral notions
+We note that the present formalization does **not** establish:
+
+   - Simplicity of the ground-state eigenvalue
+   - Identification of the essential spectrum with $[E_g(0)+1,\infty)$
+   - The all-momentum statement of Corollary 1.2 in [arXiv:2611.09586](https://arxiv.org/abs/2611.09586)
+   - The general class of Fröhlich-type models covered by Seiringer's paper
+
+The declaration [`WeakCoupling.absence`](WeakCoupling/Main.lean) displays the complete statement directly. Its spectral notions
 are [`realSpectrum`](MathPhys/Analysis/Spectral/Basic.lean),
 [`groundEnergy`](MathPhys/Analysis/Spectral/GroundEnergy.lean) and
 [`HasEigenvalue`](MathPhys/Analysis/Spectral/Eigenvalues.lean).
@@ -53,7 +52,7 @@ are [`realSpectrum`](MathPhys/Analysis/Spectral/Basic.lean),
 
 | Result | Source |
 | --- | --- |
-| **Ground-state construction.** A scalar Schur function has a unique low-energy zero. Its reconstructed vector belongs to the Hamiltonian domain and is a ground-state eigenvector. | [`GroundState.ground_state`](WeakCoupling/GroundState/Construction.lean) |
+| **Ground-state construction.**<br> A scalar Schur function has a unique low-energy zero. Its reconstructed vector belongs to the Hamiltonian domain and is a ground-state eigenvector. | [`GroundState.ground_state`](WeakCoupling/GroundState/Construction.lean) |
 | **Feshbach–Schur reduction.** Eliminating the vacuum and sectors with at least two phonons gives a one-phonon operator. Nonnegativity at threshold yields a resolvent of the full fiber Hamiltonian in the near-threshold interval. | [`Feshbach.resolvent_of_nonnegative`](WeakCoupling/Feshbach/Resolvent.lean) |
 | **Kernel representation and estimates.** Pull-through identities and ultraviolet limits give an integral formula for the threshold form, with uniform regularity and cancellation estimates. | [Kernel formula](WeakCoupling/Kernel/Construction/Formula.lean), [cancellation bounds](WeakCoupling/Kernel/Cancellation/Bounds.lean) |
 | **Zero-momentum identity.** The ground-state equation and infrared nonintegrability force an exact saturation identity for the inverse response. | [`GroundSource.Saturation.saturation`](WeakCoupling/GroundSource/Saturation/ExactIdentity.lean) |
