@@ -61,7 +61,7 @@ theorem absence :
 ```
 
 To facilitate mathematical inspection of this statement, we briefly
-explain the definitions entering it. The quantifiers specify a single
+explain the relevant definitions. The quantifiers specify a single
 positive coupling cutoff `g₀`, independent of `g` and `P`. The two
 hypotheses are `|g| < g₀` and `‖P‖ ≤ 1 / 4`. The notation `Set.Iio a`
 denotes the open interval $(-\infty,a)$, and the braces denote a
