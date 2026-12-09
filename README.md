@@ -36,7 +36,7 @@ $$
 
 (2) There is a nonzero $\psi\in D(H_g(P))$ with $H_g(P)\psi=E_g(P)\psi$.
 
-The present formalization does **not** establish:
+In comparison to the above papers, the present formalization does **not** establish:
 
    - Simplicity of the ground-state eigenvalue
    - Identification of the essential spectrum with $[E_g(0)+1,\infty)$
