@@ -91,10 +91,13 @@ H_g(P)=(P-P_f)^2+N+\phi(v_g),
 \qquad v_g(k)=\frac{g}{\lVert k\rVert}.
 $$
 
-The construction of the Hamiltonian and its fundamental properties
-are described in
-[PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary),
-whose source files are included in this repository.
+The full Fröhlich Hamiltonian and the fiber Hamiltonians are constructed
+in [`Froehlich/Full/`](Froehlich/Full) and
+[`Froehlich/Fiber/`](Froehlich/Fiber), respectively.
+A guide to reading the Lean declarations for the construction of the
+full Hamiltonian is provided in the README of
+[PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
+The construction of the fiber Hamiltonians is completely analogous.
 
 ### Spectrum
 
@@ -170,11 +173,39 @@ The source files are organized into three main directories:
 | Directory | Mathematical content |
 | --- | --- |
 | [`MathPhys/`](MathPhys) | General analysis and mathematical quantum field theory. |
-| [`Froehlich/`](Froehlich) | Fröhlich Hamiltonians, domains, transformations and coupling conventions. |
+| [`Froehlich/`](Froehlich) | Construction and properties of the Fröhlich Hamiltonians. |
 | [`WeakCoupling/`](WeakCoupling) | Additional mathematical results and the proof of the absence theorem. |
 
 The first two directories contain a fixed copy of the corresponding
 sources from [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
+
+<details>
+<summary><strong>Mathematical contents of MathPhys/</strong></summary>
+
+| Subdirectories | Mathematical content |
+| --- | --- |
+| [Operators](MathPhys/Analysis/Operators) | Unbounded operators, adjoints, self-adjointness and resolvents. |
+| [Forms](MathPhys/Analysis/Forms) | Quadratic forms, representation theorems and associated operators. |
+| [Spectral](MathPhys/Analysis/Spectral) | Spectra, eigenvalues, spectral bounds and ground-state energies. |
+| [Fourier](MathPhys/Analysis/Fourier), [Measure](MathPhys/Analysis/Measure), [Series](MathPhys/Analysis/Series), [Spaces](MathPhys/Analysis/Spaces) | Auxiliary results in functional analysis and integration theory. |
+| [Fock](MathPhys/QFT/Fock) | Bosonic Fock space, creation and annihilation operators, fields, second quantization and Weyl operators. |
+| [ParticleField](MathPhys/QFT/ParticleField) | Particle-field Hilbert spaces, kinetic energies and the Lee–Low–Pines transformation. |
+
+</details>
+
+<details>
+<summary><strong>Mathematical contents of Froehlich/</strong></summary>
+
+| Subdirectories | Mathematical content |
+| --- | --- |
+| [FormFactor](Froehlich/FormFactor), [Interaction](Froehlich/Interaction) | Fröhlich form factors, ultraviolet cutoffs and interaction estimates. |
+| [Full](Froehlich/Full) | Construction of the full Hamiltonian in position and momentum space, operator domains and cutoff convergence. |
+| [Fiber](Froehlich/Fiber) | Construction of the fiber Hamiltonians, operator domains, spectral properties and cutoff convergence. |
+| [Gross](Froehlich/Gross) | Estimates and identities for the Gross transformation. |
+| [Decomposition](Froehlich/Decomposition), [DirectIntegral](Froehlich/DirectIntegral) | Fiber decomposition of the full Hamiltonian. |
+| [Coupling](Froehlich/Coupling) | Nonnegative and signed coupling conventions and their equivalence. |
+
+</details>
 
 <details>
 <summary><strong>Mathematical contents of WeakCoupling/</strong></summary>
