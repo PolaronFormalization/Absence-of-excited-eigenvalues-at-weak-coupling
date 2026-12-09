@@ -1,4 +1,4 @@
-# Absence of excited states for the Fröhlich polaron
+# Absence of excited states for the Fröhlich polaron at weak coupling
 
 [![Lean verification](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml)
 
