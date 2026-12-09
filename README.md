@@ -10,8 +10,6 @@ $\lVert P\rVert\leq 1/4$. The mathematical arguments are based on
 
 > R. Seiringer, *Absence of excited eigenvalues for Fröhlich type polaron models at weak coupling*, [arXiv:2210.17123](https://arxiv.org/abs/2210.17123), J. Spectr. Theory **13** (2023), 1045–1055.
 
-The repository is self-contained. The definition of the fiber Hamiltonians and some mathematical background is imported from the repository [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary). The additional Feshbach–Schur theory, pull-through identities, kernel estimates and spectral argument are established in [`WeakCoupling/`](WeakCoupling).
-
 ## Main theorem
 
 We comnsider the Fröhlich fiber Hamiltonian for $P\in \mathbb R^3$
