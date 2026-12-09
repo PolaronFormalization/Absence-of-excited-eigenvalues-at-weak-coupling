@@ -1,5 +1,7 @@
 # Absence of excited states for the Fröhlich polaron
 
+[![Lean verification](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml)
+
 A Lean 4 / Mathlib formalization of the absence of excited bound states at weak
 coupling, for the Fröhlich fiber Hamiltonians with total momentum
 $\lVert P\rVert\leq 1/4$. The mathematical arguments are based on
@@ -20,16 +22,13 @@ H_g(P)=(P-P_f)^2+N+\phi(v_g),
 \qquad E_g(P)=\inf\sigma(H_g(P)).
 $$
 
-The operator is defined in terms of its quadratic form, see
-[`Froehlich.Signed.Fiber.hamiltonian`](Froehlich/Coupling/Fiber.lean). 
-
 In [`WeakCoupling.absence`](WeakCoupling/Main.lean), we prove the following theorem: <br>
 
 (1) There exists $g_0>0$ such that, for every $g\in\mathbb R$ and $P\in\mathbb R^3$ satisfying
 $|g|<g_0$ and $\lVert P\rVert\leq 1/4$, the spectrum satisfies
 
 $$
-\sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\{E_g(P)\}.
+\sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\lbrace E_g(P)\rbrace.
 $$
 
 (2) There is a nonzero $\psi\in D(H_g(P))$ with $H_g(P)\psi=E_g(P)\psi$.
@@ -183,35 +182,34 @@ sources from [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLib
 
 ## Build and verification
 
-Install [elan](https://github.com/leanprover/elan), then run the following commands
-from this repository's directory. The Lean version is pinned in
-[`lean-toolchain`](lean-toolchain), and dependency revisions are pinned in
-[`lake-manifest.json`](lake-manifest.json).
+The entire formalization compiles without `sorry` or additional axioms.
+The versions of Lean and Mathlib are specified in
+[`lean-toolchain`](lean-toolchain) and
+[`lake-manifest.json`](lake-manifest.json), respectively, to ensure reproducibility.
 
-```bash
-lake exe cache get
-lake build
+The verification checks every source module and audits every declaration
+for its transitive axiom dependencies. Only `propext`, `Classical.choice`
+and `Quot.sound` are permitted.
+
+To verify the formalization locally, install Lean using
+[elan](https://github.com/leanprover/elan) and ensure that Python 3 is installed.
+Clone the repository and enter its directory:
+
+```sh
+git clone https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling.git
+cd Absence-of-excited-eigenvalues-at-weak-coupling
 ```
 
-For a clean build of every source module, an explicit check of the main theorem,
-and an exhaustive axiom audit, run:
+Then run:
 
-```bash
+```sh
+lake exe cache get
 python3 scripts/verify.py --clean
 ```
 
-The audit permits only `propext`, `Classical.choice` and `Quot.sound`. It includes
-private and generated declarations, and builds every local module even if it
-is not imported by the main theorem. The verification also checks the frozen
-library and records hashes of the source and build configuration. To check that
-a successful local verification record still describes the current files, run:
-
-```bash
-python3 scripts/verify.py --check-report
-```
-
-[GitHub Actions](.github/workflows/verify.yml) runs the same verification on pushes
-and pull requests, and saves the build log and verification record as artifacts.
+The results of the automated verification, including the build log
+and axiom audit, are available through
+[GitHub Actions](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions).
 
 ## License
 
