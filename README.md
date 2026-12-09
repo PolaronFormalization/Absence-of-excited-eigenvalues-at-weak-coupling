@@ -3,7 +3,7 @@
 [![Lean verification](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml)
 
 A Lean 4 / Mathlib formalization of the absence of excited bound states at weak
-coupling, for the Fröhlich fiber Hamiltonians with total momentum
+coupling for the Fröhlich fiber Hamiltonians with total momentum
 $\lVert P\rVert\leq 1/4$. The mathematical arguments are based on
 
 > D. Mitrouskas, *Absence of Excited Bound States for All Fibers of the Fröhlich Polaron at Weak Coupling*, [arXiv:2611.09586](https://arxiv.org/abs/2611.09586).
@@ -12,7 +12,7 @@ $\lVert P\rVert\leq 1/4$. The mathematical arguments are based on
 
 ## Main theorem
 
-We comnsider the Fröhlich fiber Hamiltonian for $P\in \mathbb R^3$
+We consider the Fröhlich fiber Hamiltonian for $P\in \mathbb R^3$
 
 $$
 H_g(P)=(P-P_f)^2+N+\phi(v_g),
@@ -20,10 +20,15 @@ H_g(P)=(P-P_f)^2+N+\phi(v_g),
 \qquad E_g(P)=\inf\sigma(H_g(P)).
 $$
 
-In [`WeakCoupling.absence`](WeakCoupling/Main.lean), we prove the following theorem: <br>
+The Hamiltonian is defined as a self-adjoint operator through its
+quadratic form.
 
-(1) There exists $g_0>0$ such that, for every $g\in\mathbb R$ and $P\in\mathbb R^3$ satisfying
-$|g|<g_0$ and $\lVert P\rVert\leq 1/4$, the spectrum satisfies
+In [`WeakCoupling.absence`](WeakCoupling/Main.lean), we prove the following theorem:
+
+There exists $g_0>0$ such that, for every $g\in\mathbb R$ and $P\in\mathbb R^3$ satisfying
+$|g|<g_0$ and $\lVert P\rVert\leq 1/4$, the following hold:
+
+(1) The spectrum satisfies
 
 $$
 \sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\lbrace E_g(P)\rbrace.
@@ -75,13 +80,15 @@ def hamiltonian (g : ℝ) (P : Fock.Momentum) : Fock.Space →ₗ.[ℂ] Fock.Spa
 Here [`Fock.Momentum`](MathPhys/QFT/Fock/Configuration.lean) is the
 three-dimensional Euclidean space and
 [`Fock.Space`](MathPhys/QFT/Fock/Basic.lean) is the bosonic Fock space.
+The notation `→ₗ.[ℂ]` denotes a complex-linear operator with a
+specified domain, not necessarily defined on the entire Hilbert space.
 
 The Hamiltonian is the self-adjoint operator associated with the
 quadratic form of
 
 $$
 H_g(P)=(P-P_f)^2+N+\phi(v_g),
-\qquad v_g(k)=\frac{g}{|k|}.
+\qquad v_g(k)=\frac{g}{\lVert k\rVert}.
 $$
 
 The construction of the Hamiltonian and its fundamental properties
@@ -103,6 +110,8 @@ def complexSpectrum (A : H →ₗ.[ℂ] H) : Set ℂ :=
   A.complexResolventSetᶜ
 ```
 
+The notation `→L[ℂ]` denotes an everywhere-defined bounded
+complex-linear operator.
 The predicate [`IsResolvent`](MathPhys/Analysis/Operators/Resolvent.lean)
 states that $R$ is the bounded, everywhere-defined inverse of $A-zI$.
 
@@ -134,7 +143,9 @@ def groundEnergy (A : H →ₗ.[ℂ] H) : ℝ :=
 ```
 
 For the Hamiltonians in the theorem, the spectrum is bounded below
-([lower bound](Froehlich/Coupling/Fiber.lean)) and nonempty
+(see [`hamiltonian_lower_bound`](Froehlich/Coupling/Fiber.lean)
+and [`realSpectrum_bddBelow`](MathPhys/Analysis/Spectral/LowerBound.lean))
+and nonempty
 ([ground-state construction](WeakCoupling/GroundState/Construction.lean)).
 Thus `sInf` represents the finite spectral infimum $E_g(P)$.
 
