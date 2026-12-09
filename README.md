@@ -41,11 +41,6 @@ We note that the present formalization does **not** establish:
    - The all-momentum statement of Corollary 1.2 in [arXiv:2611.09586](https://arxiv.org/abs/2611.09586)
    - The general class of Fröhlich-type models covered by Seiringer's paper
 
-The declaration [`WeakCoupling.absence`](WeakCoupling/Main.lean) displays the complete statement directly. Its spectral notions
-are [`realSpectrum`](MathPhys/Analysis/Spectral/Basic.lean),
-[`groundEnergy`](MathPhys/Analysis/Spectral/GroundEnergy.lean) and
-[`HasEigenvalue`](MathPhys/Analysis/Spectral/Eigenvalues.lean).
-
 ## The main theorem in Lean
 
 The main result is formalized in
