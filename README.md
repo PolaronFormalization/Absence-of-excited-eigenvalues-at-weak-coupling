@@ -29,7 +29,7 @@ In [`WeakCoupling.absence`](WeakCoupling/Main.lean), we prove the following theo
 $|g|<g_0$ and $\lVert P\rVert\leq 1/4$, the spectrum satisfies
 
 $$
-\sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\{E_g(P)\},
+\sigma(H_g(P))\cap(-\infty,E_g(0)+1)=\{E_g(P)\}.
 $$
 
 (2) There is a nonzero $\psi\in D(H_g(P))$ with $H_g(P)\psi=E_g(P)\psi$.
@@ -46,69 +46,145 @@ are [`realSpectrum`](MathPhys/Analysis/Spectral/Basic.lean),
 [`groundEnergy`](MathPhys/Analysis/Spectral/GroundEnergy.lean) and
 [`HasEigenvalue`](MathPhys/Analysis/Spectral/Eigenvalues.lean).
 
-## Main steps of the proof
+## The main theorem in Lean
 
-| Result | Source |
-| --- | --- |
-| **Ground-state construction.**<br> A scalar Schur function has a unique low-energy zero. Its reconstructed vector belongs to the Hamiltonian domain and is a ground-state eigenvector. | [`GroundState.ground_state`](WeakCoupling/GroundState/Construction.lean) |
-| **Feshbach–Schur reduction.** Eliminating the vacuum and sectors with at least two phonons gives a one-phonon operator. Nonnegativity at threshold yields a resolvent of the full fiber Hamiltonian in the near-threshold interval. | [`Feshbach.resolvent_of_nonnegative`](WeakCoupling/Feshbach/Resolvent.lean) |
-| **Kernel representation and estimates.** Pull-through identities and ultraviolet limits give an integral formula for the threshold form, with uniform regularity and cancellation estimates. | [Kernel formula](WeakCoupling/Kernel/Construction/Formula.lean), [cancellation bounds](WeakCoupling/Kernel/Cancellation/Bounds.lean) |
-| **Zero-momentum identity.** The ground-state equation and infrared nonintegrability force an exact saturation identity for the inverse response. | [`GroundSource.Saturation.saturation`](WeakCoupling/GroundSource/Saturation/ExactIdentity.lean) |
-| **Threshold positivity.** Estimates for a weighted integral equation, together with the zero-momentum identity, prove nonnegativity uniformly on the closed momentum ball at sufficiently small coupling. | [`Threshold.Positivity.nonnegative`](WeakCoupling/Threshold/Positivity/Uniform.lean) |
-| **Spectral conclusion.** The low-energy and near-threshold intervals cover every spectral parameter below $E_g(0)+1$. The free case completes the statement for all sufficiently small signed couplings. | [`Spectrum.absence_nonzero`](WeakCoupling/Spectrum/Interacting.lean), [`Spectrum.Free.absence`](WeakCoupling/Spectrum/Free/Basic.lean), [`absence`](WeakCoupling/Main.lean) |
+The main result is formalized in
+[`WeakCoupling.absence`](WeakCoupling/Main.lean):
+
+```lean
+open Froehlich.Signed.Fiber
+
+theorem absence :
+    ∃ g₀ : ℝ, 0 < g₀ ∧ ∀ (g : ℝ) (P : _root_.Fock.Momentum),
+      |g| < g₀ → ‖P‖ ≤ 1 / 4 →
+        ((hamiltonian g P).realSpectrum ∩
+          Set.Iio ((hamiltonian g 0).groundEnergy + 1) =
+          {(hamiltonian g P).groundEnergy}) ∧
+        (hamiltonian g P).HasEigenvalue (hamiltonian g P).groundEnergy
+```
+
+To facilitate mathematical inspection of this statement, we briefly
+explain the definitions entering it. The quantifiers specify a single
+positive coupling cutoff `g₀`, independent of `g` and `P`. The two
+hypotheses are `|g| < g₀` and `‖P‖ ≤ 1 / 4`. The notation `Set.Iio a`
+denotes the open interval $(-\infty,a)$, and the braces denote a
+singleton. The two conclusions are joined by `∧`.
+
+### Hamiltonian
+
+The declaration `hamiltonian` refers to
+[`Froehlich.Signed.Fiber.hamiltonian`](Froehlich/Coupling/Fiber.lean):
+
+```lean
+def hamiltonian (g : ℝ) (P : Fock.Momentum) : Fock.Space →ₗ.[ℂ] Fock.Space :=
+  (form g P).associatedOperator
+```
+
+Here [`Fock.Momentum`](MathPhys/QFT/Fock/Configuration.lean) is the
+three-dimensional Euclidean space and
+[`Fock.Space`](MathPhys/QFT/Fock/Basic.lean) is the bosonic Fock space.
+
+The Hamiltonian is the self-adjoint operator associated with the
+quadratic form of
+
+$$
+H_g(P)=(P-P_f)^2+N+\phi(v_g),
+\qquad v_g(k)=\frac{g}{|k|}.
+$$
+
+The construction of the Hamiltonian and its fundamental properties
+are described in
+[PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary),
+whose source files are included in this repository.
+
+### Spectrum
+
+The spectral notions are defined in the general analysis library.
+In [`Spectral/Basic.lean`](MathPhys/Analysis/Spectral/Basic.lean),
+the complex resolvent set and the spectrum are defined by
+
+```lean
+def complexResolventSet (A : H →ₗ.[ℂ] H) : Set ℂ :=
+  {z | ∃ R : H →L[ℂ] H, A.IsResolvent z R}
+
+def complexSpectrum (A : H →ₗ.[ℂ] H) : Set ℂ :=
+  A.complexResolventSetᶜ
+```
+
+The predicate [`IsResolvent`](MathPhys/Analysis/Operators/Resolvent.lean)
+states that $R$ is the bounded, everywhere-defined inverse of $A-zI$.
+
+The real spectrum is obtained by restricting the spectral parameter
+to the real axis:
+
+```lean
+def realResolventSet (A : H →ₗ.[ℂ] H) : Set ℝ :=
+  Complex.ofReal ⁻¹' A.complexResolventSet
+
+def realSpectrum (A : H →ₗ.[ℂ] H) : Set ℝ :=
+  A.realResolventSetᶜ
+```
+
+Since the Hamiltonian is
+[self-adjoint](Froehlich/Coupling/Fiber.lean),
+its entire spectrum is real, as established by
+[`complexSpectrum_eq_image`](MathPhys/Analysis/Spectral/SelfAdjoint.lean).
+
+### Ground-state energy and eigenvalues
+
+The ground-state energy is defined in
+[`Spectral/GroundEnergy.lean`](MathPhys/Analysis/Spectral/GroundEnergy.lean)
+as the infimum of the real spectrum:
+
+```lean
+def groundEnergy (A : H →ₗ.[ℂ] H) : ℝ :=
+  sInf A.realSpectrum
+```
+
+For the Hamiltonians in the theorem, the spectrum is bounded below
+([lower bound](Froehlich/Coupling/Fiber.lean)) and nonempty
+([ground-state construction](WeakCoupling/GroundState/Construction.lean)).
+Thus `sInf` represents the finite spectral infimum $E_g(P)$.
+
+The existence of an eigenvalue is defined in
+[`Spectral/Eigenvalues.lean`](MathPhys/Analysis/Spectral/Eigenvalues.lean):
+
+```lean
+def HasEigenvalue (A : H →ₗ.[ℂ] H) (E : ℝ) : Prop :=
+  ∃ u : A.domain, (u : H) ≠ 0 ∧ A u = (E : ℂ) • (u : H)
+```
+
+In particular, the eigenvector is required to be nonzero and to
+belong to the operator domain, rather than merely the form domain.
+Together, these definitions specify the operator and all spectral
+notions in the theorem. The remaining notation is standard Lean and
+Mathlib notation for quantifiers, inequalities and sets.
 
 ## Source structure
 
-The included library and the paper have separate import layers.
+The source files are organized into three main directories:
 
-| Layer | Content |
+| Directory | Mathematical content |
 | --- | --- |
-| [`MathPhys/Analysis/`](MathPhys/Analysis) | Operator theory, spectra, quadratic forms and their associated operators. |
-| [`MathPhys/QFT/`](MathPhys/QFT) | Bosonic Fock space, fields, number and momentum operators. |
-| [`Froehlich/`](Froehlich) | Full and fiber Hamiltonians, domains, cutoff limits, unitary transformations and coupling conventions. |
-| [`WeakCoupling/`](WeakCoupling) | Analysis and model estimates used in the absence theorem. |
+| [`MathPhys/`](MathPhys) | General analysis and mathematical quantum field theory. |
+| [`Froehlich/`](Froehlich) | Fröhlich Hamiltonians, domains, transformations and coupling conventions. |
+| [`WeakCoupling/`](WeakCoupling) | Additional mathematical results and the proof of the absence theorem. |
+
+The first two directories contain a fixed copy of the corresponding
+sources from [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
 
 <details>
-<summary>Paper modules</summary>
+<summary><strong>Mathematical contents of WeakCoupling/</strong></summary>
 
-| Modules | Mathematical content |
+| Subdirectories | Mathematical content |
 | --- | --- |
-| [Analysis](WeakCoupling/Analysis) | Additional form estimates, inverse operators, differentiation, singular integrals and positivity inequalities. |
-| [Fock](WeakCoupling/Fock) and [Energy](WeakCoupling/Energy) | Sector decompositions, operator-valued kernels, annihilation fields, cores and energy-space maps. |
-| [Interaction](WeakCoupling/Interaction) and [Hamiltonian](WeakCoupling/Hamiltonian) | Coupling-dependent form estimates and their identification with the library's Hamiltonian; compressed sector operators. |
-| [Symmetry](WeakCoupling/Symmetry) | Reflection and conjugation identities for the objects entering the proof. |
-| [GroundState](WeakCoupling/GroundState) and [Feshbach](WeakCoupling/Feshbach) | Vacuum Schur function, eigenvector construction and one-phonon reduction. |
-| [Resolvent](WeakCoupling/Resolvent) and [SelfEnergy](WeakCoupling/SelfEnergy) | Auxiliary inverses, parameter regularity and self-energy estimates. |
-| [Cutoff](WeakCoupling/Cutoff) and [PullThrough](WeakCoupling/PullThrough) | Cutoff operator domains, convergence and pull-through identities. |
-| [Kernel](WeakCoupling/Kernel) | Integral representation, derivatives and cancellation estimates. |
-| [GroundSource](WeakCoupling/GroundSource) | Ground-state source equations and the infrared saturation identity. |
-| [WeightedEquation](WeakCoupling/WeightedEquation) and [Threshold](WeakCoupling/Threshold) | Weighted solutions, momentum comparison and threshold positivity. |
-| [SmallCoupling](WeakCoupling/SmallCoupling) and [Spectrum](WeakCoupling/Spectrum) | A common positive coupling cutoff and the final spectral argument. |
+| [Analysis](WeakCoupling/Analysis) | Additional general mathematical results. |
+| [Fock](WeakCoupling/Fock), [Energy](WeakCoupling/Energy), [Interaction](WeakCoupling/Interaction), [Hamiltonian](WeakCoupling/Hamiltonian), [Cutoff](WeakCoupling/Cutoff), [Symmetry](WeakCoupling/Symmetry) | Additional operator and form estimates for the model. |
+| [GroundState](WeakCoupling/GroundState), [Feshbach](WeakCoupling/Feshbach), [Resolvent](WeakCoupling/Resolvent), [SelfEnergy](WeakCoupling/SelfEnergy) | Ground-state construction and spectral reductions. |
+| [PullThrough](WeakCoupling/PullThrough), [Kernel](WeakCoupling/Kernel), [GroundSource](WeakCoupling/GroundSource), [WeightedEquation](WeakCoupling/WeightedEquation), [Threshold](WeakCoupling/Threshold) | Pull-through identities, kernel estimates and threshold positivity. |
+| [SmallCoupling](WeakCoupling/SmallCoupling), [Spectrum](WeakCoupling/Spectrum) | Weak-coupling estimates and spectral exclusion. |
 
 </details>
-
-### Connection to the Hamiltonian
-
-The main theorem refers directly to the library's signed fiber Hamiltonian.
-The paper's quantitative estimates are connected to that operator through the
-following proved identities:
-
-1. [`Energy.embedding_eq`](WeakCoupling/Energy/Embedding.lean) identifies the
-   energy-space embedding with the library's embedding into Fock space.
-2. [`Fock.scalar_field`](WeakCoupling/Fock/Kernel/Scalar.lean) identifies the
-   scalar specialization of the operator-valued field with the ordinary Fock
-   field, including its domain.
-3. [`Interaction.cutoffForm_eq`](WeakCoupling/Interaction/Identification.lean)
-   identifies the cutoff forms. Uniqueness of their limit gives
-   `Interaction.form_eq`.
-4. [`Hamiltonian.form_associatedOperator`](WeakCoupling/Hamiltonian/Basic.lean)
-   identifies the associated operator using the representation theorem.
-
-The construction of the underlying Hamiltonians is described in
-[PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
-The included source snapshot is recorded in
-[`verification/library.json`](verification/library.json). Its files remain
-independent of subsequent changes to the upstream repository.
 
 ## Build and verification
 
