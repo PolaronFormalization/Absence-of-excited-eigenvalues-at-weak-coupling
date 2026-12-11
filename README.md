@@ -1,4 +1,4 @@
-# Absence of excited states for the Fröhlich polaron at weak coupling
+# Lean 4: Absence of excited states for the Fröhlich polaron at weak coupling
 
 [![Lean verification](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/Absence-of-excited-eigenvalues-at-weak-coupling/actions/workflows/verify.yml)
 
@@ -42,6 +42,60 @@ In comparison to the above papers, the present formalization does **not** establ
    - Identification of the essential spectrum with $[E_g(0)+1,\infty)$
    - The all-momentum statement of Corollary 1.2 in [arXiv:2611.09586](https://arxiv.org/abs/2611.09586)
    - The general class of Fröhlich-type models covered by Seiringer's paper
+
+## Source structure
+
+The source files are organized into three main directories:
+
+| Directory | Mathematical content |
+| --- | --- |
+| [`MathPhys/`](MathPhys) | General analysis and mathematical quantum field theory. |
+| [`Froehlich/`](Froehlich) | Construction and properties of the Fröhlich Hamiltonians. |
+| [`WeakCoupling/`](WeakCoupling) | Additional mathematical results and the proof of the absence theorem. |
+
+The first two directories contain a fixed copy of the corresponding
+sources from [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
+
+<details>
+<summary><strong>Mathematical contents of MathPhys/</strong></summary>
+
+| Subdirectories | Mathematical content |
+| --- | --- |
+| [Operators](MathPhys/Analysis/Operators) | Unbounded operators, adjoints, self-adjointness and resolvents. |
+| [Forms](MathPhys/Analysis/Forms) | Quadratic forms, representation theorems and associated operators. |
+| [Spectral](MathPhys/Analysis/Spectral) | Spectra, eigenvalues, spectral bounds and ground-state energies. |
+| [Fourier](MathPhys/Analysis/Fourier), [Measure](MathPhys/Analysis/Measure), [Series](MathPhys/Analysis/Series), [Spaces](MathPhys/Analysis/Spaces) | Auxiliary results in functional analysis and integration theory. |
+| [Fock](MathPhys/QFT/Fock) | Bosonic Fock space, creation and annihilation operators, fields, second quantization and Weyl operators. |
+| [ParticleField](MathPhys/QFT/ParticleField) | Particle-field Hilbert spaces, kinetic energies and the Lee–Low–Pines transformation. |
+
+</details>
+
+<details>
+<summary><strong>Mathematical contents of Froehlich/</strong></summary>
+
+| Subdirectories | Mathematical content |
+| --- | --- |
+| [FormFactor](Froehlich/FormFactor), [Interaction](Froehlich/Interaction) | Fröhlich form factors, ultraviolet cutoffs and interaction estimates. |
+| [Full](Froehlich/Full) | Construction of the full Hamiltonian in position and momentum space, operator domains and cutoff convergence. |
+| [Fiber](Froehlich/Fiber) | Construction of the fiber Hamiltonians, operator domains, spectral properties and cutoff convergence. |
+| [Gross](Froehlich/Gross) | Estimates and identities for the Gross transformation. |
+| [Decomposition](Froehlich/Decomposition), [DirectIntegral](Froehlich/DirectIntegral) | Fiber decomposition of the full Hamiltonian. |
+| [Coupling](Froehlich/Coupling) | Nonnegative and signed coupling conventions and their equivalence. |
+
+</details>
+
+<details>
+<summary><strong>Mathematical contents of WeakCoupling/</strong></summary>
+
+| Subdirectories | Mathematical content |
+| --- | --- |
+| [Analysis](WeakCoupling/Analysis) | Additional general mathematical results. |
+| [Fock](WeakCoupling/Fock), [Energy](WeakCoupling/Energy), [Interaction](WeakCoupling/Interaction), [Hamiltonian](WeakCoupling/Hamiltonian), [Cutoff](WeakCoupling/Cutoff), [Symmetry](WeakCoupling/Symmetry) | Additional operator and form estimates for the model. |
+| [GroundState](WeakCoupling/GroundState), [Feshbach](WeakCoupling/Feshbach), [Resolvent](WeakCoupling/Resolvent), [SelfEnergy](WeakCoupling/SelfEnergy) | Ground-state construction and spectral reductions. |
+| [PullThrough](WeakCoupling/PullThrough), [Kernel](WeakCoupling/Kernel), [GroundSource](WeakCoupling/GroundSource), [WeightedEquation](WeakCoupling/WeightedEquation), [Threshold](WeakCoupling/Threshold) | Pull-through identities, kernel estimates and threshold positivity. |
+| [SmallCoupling](WeakCoupling/SmallCoupling), [Spectrum](WeakCoupling/Spectrum) | Weak-coupling estimates and spectral exclusion. |
+
+</details>
 
 ## The main theorem in Lean
 
@@ -165,60 +219,6 @@ belong to the operator domain, rather than merely the form domain.
 Together, these definitions specify the operator and all spectral
 notions in the theorem. The remaining notation is standard Lean and
 Mathlib notation for quantifiers, inequalities and sets.
-
-## Source structure
-
-The source files are organized into three main directories:
-
-| Directory | Mathematical content |
-| --- | --- |
-| [`MathPhys/`](MathPhys) | General analysis and mathematical quantum field theory. |
-| [`Froehlich/`](Froehlich) | Construction and properties of the Fröhlich Hamiltonians. |
-| [`WeakCoupling/`](WeakCoupling) | Additional mathematical results and the proof of the absence theorem. |
-
-The first two directories contain a fixed copy of the corresponding
-sources from [PolaronLibrary](https://github.com/PolaronFormalization/PolaronLibrary).
-
-<details>
-<summary><strong>Mathematical contents of MathPhys/</strong></summary>
-
-| Subdirectories | Mathematical content |
-| --- | --- |
-| [Operators](MathPhys/Analysis/Operators) | Unbounded operators, adjoints, self-adjointness and resolvents. |
-| [Forms](MathPhys/Analysis/Forms) | Quadratic forms, representation theorems and associated operators. |
-| [Spectral](MathPhys/Analysis/Spectral) | Spectra, eigenvalues, spectral bounds and ground-state energies. |
-| [Fourier](MathPhys/Analysis/Fourier), [Measure](MathPhys/Analysis/Measure), [Series](MathPhys/Analysis/Series), [Spaces](MathPhys/Analysis/Spaces) | Auxiliary results in functional analysis and integration theory. |
-| [Fock](MathPhys/QFT/Fock) | Bosonic Fock space, creation and annihilation operators, fields, second quantization and Weyl operators. |
-| [ParticleField](MathPhys/QFT/ParticleField) | Particle-field Hilbert spaces, kinetic energies and the Lee–Low–Pines transformation. |
-
-</details>
-
-<details>
-<summary><strong>Mathematical contents of Froehlich/</strong></summary>
-
-| Subdirectories | Mathematical content |
-| --- | --- |
-| [FormFactor](Froehlich/FormFactor), [Interaction](Froehlich/Interaction) | Fröhlich form factors, ultraviolet cutoffs and interaction estimates. |
-| [Full](Froehlich/Full) | Construction of the full Hamiltonian in position and momentum space, operator domains and cutoff convergence. |
-| [Fiber](Froehlich/Fiber) | Construction of the fiber Hamiltonians, operator domains, spectral properties and cutoff convergence. |
-| [Gross](Froehlich/Gross) | Estimates and identities for the Gross transformation. |
-| [Decomposition](Froehlich/Decomposition), [DirectIntegral](Froehlich/DirectIntegral) | Fiber decomposition of the full Hamiltonian. |
-| [Coupling](Froehlich/Coupling) | Nonnegative and signed coupling conventions and their equivalence. |
-
-</details>
-
-<details>
-<summary><strong>Mathematical contents of WeakCoupling/</strong></summary>
-
-| Subdirectories | Mathematical content |
-| --- | --- |
-| [Analysis](WeakCoupling/Analysis) | Additional general mathematical results. |
-| [Fock](WeakCoupling/Fock), [Energy](WeakCoupling/Energy), [Interaction](WeakCoupling/Interaction), [Hamiltonian](WeakCoupling/Hamiltonian), [Cutoff](WeakCoupling/Cutoff), [Symmetry](WeakCoupling/Symmetry) | Additional operator and form estimates for the model. |
-| [GroundState](WeakCoupling/GroundState), [Feshbach](WeakCoupling/Feshbach), [Resolvent](WeakCoupling/Resolvent), [SelfEnergy](WeakCoupling/SelfEnergy) | Ground-state construction and spectral reductions. |
-| [PullThrough](WeakCoupling/PullThrough), [Kernel](WeakCoupling/Kernel), [GroundSource](WeakCoupling/GroundSource), [WeightedEquation](WeakCoupling/WeightedEquation), [Threshold](WeakCoupling/Threshold) | Pull-through identities, kernel estimates and threshold positivity. |
-| [SmallCoupling](WeakCoupling/SmallCoupling), [Spectrum](WeakCoupling/Spectrum) | Weak-coupling estimates and spectral exclusion. |
-
-</details>
 
 ## Build and verification
 
